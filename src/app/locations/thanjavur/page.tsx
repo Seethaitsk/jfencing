@@ -1,0 +1,708 @@
+import Image from "next/image";
+import Link from "next/link";
+import Breadcrumb from "@/components/common/Breadcrumb";
+import SEOJsonLd from "@/components/common/SEOJsonLd";
+import Projects from "@/components/home/Projects";
+import { constructSEO } from "@/lib/seo";
+import { locationsData } from "@/data/locations";
+import { siteConfig } from "@/config/siteConfig";
+
+const thanjavurData = locationsData.find((l) => l.slug === "thanjavur") || {
+  name: "Thanjavur",
+  contactPhone: "+91 9790418440",
+  address: "JFencing Regional Service Center, Thanjavur District, Tamil Nadu",
+  description: "Thanjavur, known as the 'Rice Bowl of Tamil Nadu,' is one of the most important agricultural districts in South India. With vast paddy fields, irrigation-based farming, temple lands, and rapidly developing residential areas, protecting land and property has become a major priority.",
+  heroImage: "/images/locations/thanjavur/bn1.jpg",
+};
+
+export const metadata = constructSEO({
+  title: "Fencing Contractors in Thanjavur - Chain Link, Barbed Wire & Concertina Coil",
+  description: "Trusted Fencing Experts in Thanjavur and Nearby Delta Regions like Kumbakonam, Papanasam, Orathanadu, Pattukkottai & Thiruvaiyaru.",
+  path: "/locations/thanjavur",
+  image: thanjavurData?.heroImage || "/images/locations/thanjavur/bn1.jpg",
+});
+
+export default function ThanjavurLocationPage() {
+  const whyChooseItems = [
+    { title: "10+ Years Industry Experience", desc: "Decade of proven expertise delivering durable fencing across Tamil Nadu delta farmlands.", icon: "fa-clock-rotate-left" },
+    { title: "High-Quality Agricultural Grade Materials", desc: "Heavy hot-dip galvanized wire, corrosion-resistant PVC mesh, and pre-stressed RCC posts.", icon: "fa-shield-halved" },
+    { title: "Skilled Installation Team", desc: "Experienced technical crews providing precise land measurement, post alignment, and tensioning.", icon: "fa-user-gear" },
+    { title: "Affordable Pricing for Farmers", desc: "Direct factory pricing structured to keep farm boundary protection cost-effective.", icon: "fa-tag" },
+    { title: "Customized Fencing Solutions", desc: "Tailored fencing designs planned according to delta soil terrain, boundary length, and budget.", icon: "fa-sliders" },
+    { title: "On-Time Project Completion", desc: "Rapid deployment capable of completing up to 500+ linear feet daily across farmland boundaries.", icon: "fa-bolt" },
+    { title: "Service Across Thanjavur Delta", desc: "Comprehensive coverage across Kumbakonam, Papanasam, Orathanadu, Pattukkottai & Thiruvaiyaru.", icon: "fa-map-location-dot" },
+    { title: "Free Site Inspection & Consultation", desc: "Doorstep site survey, boundary measurement, and expert fencing advice with zero obligation.", icon: "fa-clipboard-check" },
+  ];
+
+  const fencingServices = [
+    {
+      title: "Chain Link Fencing in Thanjavur",
+      icon: "fa-border-all",
+      slug: "chain-link-fencing",
+      image: "/images/services/ss1.png",
+      description: "Chain link fencing is widely used for residential layouts, schools, warehouses, and commercial buildings. It provides strong protection with clear visibility.",
+      details: "JFencing provides professionally installed chain link fencing tailored to Thanjavur's climate and property requirements. Available in multi-gauge options, hot-dip galvanized wire, and custom mesh sizes for residential plots and agricultural compounds.",
+      benefits: ["Clear Visibility & Airflow", "Multi-Gauge Galvanized Wire", "Ideal for Plots, Schools & Warehouses"],
+      applications: ["Residential Layouts", "Schools & Institutions", "Warehouses & Commercial Sites", "Farmhouses & Gardens"],
+    },
+    {
+      title: "Barbed Wire Fencing in Thanjavur",
+      icon: "fa-shield-cat",
+      slug: "barbed-wire-fencing",
+      image: "/images/services/ss2.png",
+      description: "Barbed wire fencing is highly preferred in agricultural lands across Thanjavur delta regions to protect crops and prevent trespassing.",
+      details: "Our barbed wire fencing establishes clear property boundaries for vast paddy fields, sugarcane plantations, and coconut groves. Installed with RCC cement posts for long-term resistance against soil moisture and cattle straying.",
+      benefits: ["Maximum Cost Efficiency", "High Deterrent Barbed Strands", "Ideal for Extensive Paddy Fields"],
+      applications: ["Paddy Fields & Farmlands", "Coconut & Sugarcane Groves", "Vacant Plot Boundaries", "Irrigation Channel Borders"],
+    },
+    {
+      title: "Concertina Coil Fencing in Thanjavur",
+      icon: "fa-circle-nodes",
+      slug: "concertina-coil-fencing",
+      image: "/images/services/ss3.png",
+      description: "Concertina fencing is used for high-security areas such as industrial sites, storage facilities, and restricted zones.",
+      details: "For facilities requiring advanced perimeter security, concertina coil fencing provides an effective anti-climb barrier. JFencing plans and installs razor coil systems anchored on sturdy structural supports.",
+      benefits: ["High-Security Anti-Climb Barrier", "Heavy Razor Coil Steel Wire", "Maximum Anti-Intrusion Deterrent"],
+      applications: ["Industrial Facilities", "Grain Warehouses & Storage Yards", "Restricted Commercial Sites", "Substation & Utility Grounds"],
+    },
+    {
+      title: "PVC Chain Link Fencing in Thanjavur",
+      icon: "fa-layer-group",
+      slug: "pvc-chain-link-fencing",
+      image: "/images/services/commercial_fence.png",
+      description: "PVC fencing provides rust resistance and long-lasting protection, especially suitable for humid delta regions.",
+      details: "The protective polymer coating protects the inner wire against Cauvery river basin humidity and heavy rainfall. Suitable for residential compounds, resort properties, gardens, and modern agricultural holdings.",
+      benefits: ["Corrosion-Resistant Polymer Coating", "Aesthetic Modern Appearance", "Zero Rust Maintenance"],
+      applications: ["Residential Villas & Compounds", "Resort Properties in Kumbakonam", "Gardens & Parks", "Commercial Hubs"],
+    },
+    {
+      title: "RCC Cement Posts in Thanjavur",
+      icon: "fa-monument",
+      slug: "rcc-cement-post-fencing",
+      image: "/images/home/ss.png",
+      description: "Strong RCC posts provide excellent durability and stability for all fencing types.",
+      details: "JFencing manufactures and installs heavy pre-stressed RCC cement posts designed to withstand Thanjavur's wet delta soil conditions. Engineered for high flexural strength and maximum post-anchoring stability.",
+      benefits: ["Pre-Stressed Heavy Concrete", "High Soil & Moisture Resistance", "Permanent Property Line Pillars"],
+      applications: ["Farmland Support Pillars", "Chain Link Anchor Posts", "Barbed Wire Line Posts", "Land Boundary Markers"],
+    },
+    {
+      title: "Rock Stone Fencing in Thanjavur",
+      icon: "fa-cubes-stacked",
+      slug: "rock-stone-fencing",
+      image: "/images/home/ab.png",
+      description: "Rock stone fencing is widely used in rural agricultural lands for strong and natural boundary protection.",
+      details: "Rock stone fencing provides natural granite strength that complements rural farmland landscapes while delivering lifetime structural stability with zero maintenance.",
+      benefits: ["Natural Granite Pillar Strength", "Traditional Aesthetic Appeal", "Lifetime Structural Stability"],
+      applications: ["Rural Farmland Boundaries", "Estate Compound Enclosures", "Riverbank Land Protection", "Rustic Property Markers"],
+    },
+  ];
+
+  const importancePoints = [
+    { title: "Prevent Crop Damage & Encroachment", desc: "Keeps cattle, stray animals, and trespassers from damaging paddy crops and encroaching on land.", icon: "fa-wheat-awn" },
+    { title: "Protect Agricultural & Irrigation Areas", desc: "Safeguards irrigation channel borders, pump houses, and fertile delta farmland holdings.", icon: "fa-water" },
+    { title: "Secure Residential & Farm Properties", desc: "Provides peace of mind for farmhouses, ancestral homes, and developing town layouts.", icon: "fa-house-lock" },
+    { title: "Define Clear Land Boundaries", desc: "Establishes permanent, legal physical boundary lines along property margins.", icon: "fa-compass-drafting" },
+    { title: "Prevent Unauthorized Access", desc: "Acts as a strong physical barrier preventing trespassers and unauthorized entries.", icon: "fa-user-shield" },
+    { title: "Improve Land Value & Safety", desc: "Enhances commercial value and security status of vacant lands and developed sites.", icon: "fa-chart-line" },
+  ];
+
+  const propertyTypes = [
+    { title: "Agricultural Lands (Paddy Fields)", desc: "Barbed wire and chain link fencing with RCC posts specifically engineered for delta soil terrain.", icon: "fa-wheat-awn" },
+    { title: "Farmhouses & Rural Properties", desc: "Secure rural holdings and private agricultural compounds combining safety, longevity, and visual appeal.", icon: "fa-house-user" },
+    { title: "Residential Developments", desc: "Fencing solutions for Thanjavur town expansion areas, gated layouts, and private house plots.", icon: "fa-city" },
+    { title: "Commercial Properties", desc: "Professional perimeter fencing for business premises, retail centers, and commercial plots.", icon: "fa-store" },
+    { title: "Warehouses & Storage Units", desc: "Heavy-duty perimeter security for paddy storage yards, grain warehouses, and logistics centers.", icon: "fa-warehouse" },
+    { title: "Open Lands & Layout Developments", desc: "Cost-effective barbed wire or chain link fencing for vacant land plots to prevent encroachment.", icon: "fa-map-location-dot" },
+  ];
+
+  const thanjavurAreas = [
+    "Fencing Contractors in Thanjavur Town",
+    "Fencing Contractors in Kumbakonam",
+    "Fencing Contractors in Papanasam",
+    "Fencing Contractors in Orathanadu",
+    "Fencing Contractors in Pattukkottai",
+    "Fencing Contractors in Thiruvaiyaru",
+    "Fencing Contractors in Ammapettai",
+    "Fencing Contractors in Vallam",
+    "Fencing Contractors in Budalur",
+    "Fencing Contractors in Thirukattupalli",
+    "Fencing Contractors in Swamimalai",
+    "Fencing Contractors in Ayyampettai",
+  ];
+
+  const thanjavurFaqs = [
+    {
+      question: "Who are the best fencing contractors in Thanjavur?",
+      answer: "JFencing is widely trusted among fencing contractors in Thanjavur for delivering reliable fencing solutions especially suited for agricultural and delta farming conditions, backed by 10+ years experience, transparent pricing, and complete regional coverage.",
+    },
+    {
+      question: "What fencing is best for paddy fields and agricultural land in Thanjavur?",
+      answer: "Barbed Wire Fencing and Chain Link Fencing anchored on heavy pre-stressed RCC Cement Posts are the most effective for protecting delta paddy fields, coconut groves, and farm boundaries from cattle straying and land disputes.",
+    },
+    {
+      question: "How much does fencing cost in Thanjavur?",
+      answer: "Fencing cost in Thanjavur depends on the selected fencing type, boundary length, post type, and ground conditions. Contact our Thanjavur team for a free site inspection and itemized quotation.",
+    },
+    {
+      question: "Do you serve Kumbakonam, Pattukkottai, and Thiruvaiyaru?",
+      answer: "Yes, we provide full turnkey fencing services across all surrounding delta towns including Kumbakonam, Papanasam, Orathanadu, Pattukkottai, Thiruvaiyaru, Vallam, and nearby rural areas.",
+    },
+  ];
+
+  return (
+    <>
+      <SEOJsonLd
+        type="LocalBusiness"
+        data={{
+          name: `JFencing Contractors Thanjavur`,
+          description: thanjavurData.description,
+          url: `${siteConfig.domain}/locations/thanjavur`,
+          telephone: thanjavurData.contactPhone,
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: thanjavurData.address,
+            addressLocality: "Thanjavur",
+            addressRegion: "Tamil Nadu",
+            addressCountry: "IN",
+          },
+        }}
+      />
+
+      {/* 1. HERO BANNER */}
+      <section className="bg-[#111111] text-white py-14 sm:py-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-orange/10 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="max-w-7xl mx-auto relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            {/* Left Column */}
+            <div className="lg:col-span-7 space-y-4">
+              <div className="inline-flex items-center gap-2 bg-brand-orange/20 text-brand-orange text-xs font-extrabold px-3.5 py-1.5 rounded-full uppercase tracking-wider border border-brand-orange/30">
+                <i className="fas fa-location-dot text-brand-orange" />
+                Cauvery Delta Agricultural Hub
+              </div>
+
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight text-white uppercase">
+                Fencing Contractors in <span className="text-brand-orange">Thanjavur</span>
+              </h1>
+
+              <p className="text-gray-300 text-xs sm:text-sm md:text-base leading-relaxed font-medium">
+                Trusted Fencing Experts in Thanjavur and Nearby Delta Regions like Kumbakonam, Papanasam, Orathanadu, Pattukkottai, Thiruvaiyaru & Surrounding Belts.
+              </p>
+
+              <div className="pt-2">
+                <Breadcrumb items={[{ label: "Locations", href: "/locations" }, { label: "Thanjavur" }]} />
+              </div>
+
+              <div className="pt-4 flex flex-wrap items-center gap-3">
+                <Link href="/contact" className="btn-pill btn-pill-orange text-xs sm:text-sm px-6 py-3 shadow-lg">
+                  <span>Get Free Site Inspection</span>
+                  <span className="btn-icon-wrapper">
+                    <i className="fas fa-arrow-right text-xs" />
+                  </span>
+                </Link>
+                <a
+                  href={`tel:${thanjavurData.contactPhone.replace(/[^0-9+]/g, "")}`}
+                  className="btn-pill bg-white text-brand-dark hover:bg-gray-100 text-xs sm:text-sm px-5 py-3 shadow-lg"
+                >
+                  <i className="fas fa-phone-volume text-brand-orange mr-2" />
+                  <span>Call Thanjavur Team: {thanjavurData.contactPhone}</span>
+                </a>
+              </div>
+            </div>
+
+            {/* Right Hero Image */}
+            <div className="lg:col-span-5 relative">
+              <div className="rounded-3xl overflow-hidden shadow-2xl bg-brand-dark relative h-[320px] sm:h-[380px] border border-white/15 group">
+                <Image
+                  src={thanjavurData.heroImage}
+                  alt="Fencing Contractors in Thanjavur"
+                  fill
+                  priority
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+                  <span className="text-xs font-black uppercase text-white bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/10">
+                    Thanjavur Delta Region
+                  </span>
+                  <span className="text-xs font-extrabold text-brand-orange bg-white px-3 py-1.5 rounded-lg shadow-md">
+                    Turnkey Installation
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. OVERVIEW & DETAILED INTRODUCTION */}
+      <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-6">
+        <div className="bg-white p-7 sm:p-10 rounded-3xl border border-gray-200 shadow-sm space-y-6">
+          <div className="inline-block bg-[#fde8e8] text-brand-orange text-xs font-extrabold px-4 py-1.5 rounded-full uppercase tracking-wider border border-brand-orange/20">
+            THANJAVUR FENCING SPECIALISTS
+          </div>
+
+          <h2 className="text-2xl sm:text-3xl font-black text-brand-dark leading-tight tracking-tight">
+            Trusted Fencing Experts in Thanjavur & Nearby Delta Regions
+          </h2>
+
+          <div className="space-y-4 text-gray-700 text-sm sm:text-base leading-relaxed font-medium">
+            <p>
+              Thanjavur, known as the <strong className="text-gray-900">“Rice Bowl of Tamil Nadu,”</strong> is one of the most important agricultural districts in South India. With vast paddy fields, irrigation-based farming, temple lands, and rapidly developing residential areas, protecting land and property has become a major priority for farmers, landowners, and businesses.
+            </p>
+            <p>
+              <strong className="text-gray-900">JFencing is one of the leading Fencing Contractors in Thanjavur</strong>, offering complete fencing solutions for agricultural lands, farm fields, residential properties, commercial spaces, warehouses, layouts, and industrial sites. We provide strong, durable, and long-lasting fencing systems designed to protect valuable land and ensure clear boundary marking.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. WHY CHOOSE JFENCING IN THANJAVUR */}
+      <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-10">
+        <div className="text-center space-y-2 max-w-3xl mx-auto">
+          <div className="inline-block bg-brand-orange/10 text-brand-orange text-xs font-extrabold px-4 py-1.5 rounded-full uppercase tracking-wider border border-brand-orange/20">
+            PROVEN DELTA EXPERTISE
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-black text-brand-dark">
+            Why Choose JFencing as Fencing Contractors in Thanjavur?
+          </h2>
+          <p className="text-gray-600 text-sm max-w-2xl mx-auto font-medium">
+            JFencing is widely trusted among Fencing Contractors in Thanjavur for delivering reliable fencing solutions especially suited for agricultural and delta farming conditions.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {whyChooseItems.map((item, idx) => (
+            <div
+              key={idx}
+              className="bg-white p-6 rounded-3xl border border-gray-200 shadow-sm hover:border-brand-orange/50 hover:shadow-lg transition-all duration-300 flex flex-col justify-between group"
+            >
+              <div className="space-y-3">
+                <div className="w-12 h-12 rounded-2xl bg-[#fde8e8] text-brand-orange flex items-center justify-center text-xl group-hover:bg-brand-orange group-hover:text-white transition-all duration-300">
+                  <i className={`fas ${item.icon}`} />
+                </div>
+                <h3 className="text-base font-black text-brand-dark group-hover:text-brand-orange transition-colors flex items-center gap-2">
+                  <i className="fas fa-check-circle text-brand-orange text-sm shrink-0" />
+                  {item.title}
+                </h3>
+                <p className="text-xs text-gray-600 leading-relaxed font-medium">
+                  {item.desc}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 4. COMPLETE FENCING SERVICES IN THANJAVUR */}
+      <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12 sm:space-y-16">
+        <div className="text-center max-w-3xl mx-auto space-y-3">
+          <div className="inline-flex items-center gap-2 bg-brand-orange/10 text-brand-orange text-xs font-extrabold px-4 py-1.5 rounded-full uppercase tracking-wider border border-brand-orange/20">
+            <span className="w-2 h-2 rounded-full bg-brand-orange animate-ping" />
+            DELTA REGION SERVICES
+          </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-dark leading-tight">
+            Fencing Services in <span className="text-brand-orange">Thanjavur</span> Region
+          </h2>
+          <p className="text-gray-600 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto font-medium">
+            Complete fencing solutions for agricultural lands, farm fields, residential properties, commercial spaces, warehouses, and industrial sites across Thanjavur.
+          </p>
+        </div>
+
+        {/* Stacked Cards Layout */}
+        <div className="service-cards-stack space-y-8 sm:space-y-12 md:space-y-16 pb-8 lg:pb-12">
+          {fencingServices.map((service, index) => (
+            <div
+              key={service.slug}
+              style={{
+                top: `calc(5rem + ${index * 1.2}rem)`,
+                zIndex: (index + 1) * 10,
+              }}
+              className="service-stack-card bg-white border border-gray-200 rounded-2xl md:rounded-3xl p-5 sm:p-7 lg:p-10 shadow-xl hover:border-brand-orange/50 transition-all duration-300 text-brand-dark"
+            >
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-stretch">
+                {/* Left Content Column */}
+                <div className="lg:col-span-7 flex flex-col justify-between space-y-4 lg:space-y-6">
+                  <div className="space-y-3">
+                    <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+                      <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-brand-orange text-white font-black flex items-center justify-center text-xs sm:text-sm shadow-md shadow-brand-orange/20">
+                        0{index + 1}
+                      </span>
+                      <span className="text-xs font-black uppercase tracking-wider text-brand-orange bg-brand-orange/10 border border-brand-orange/30 px-3 py-1 rounded-full flex items-center gap-1.5">
+                        <i className={`fas ${service.icon}`} />
+                        {service.title}
+                      </span>
+                    </div>
+
+                    <h3 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-brand-dark tracking-tight leading-tight">
+                      {service.title}
+                    </h3>
+
+                    <p className="text-gray-700 text-xs sm:text-sm md:text-base leading-relaxed font-medium">
+                      {service.description}
+                    </p>
+
+                    <p className="text-gray-500 text-xs sm:text-sm leading-relaxed">
+                      {service.details}
+                    </p>
+
+                    {/* Applications & Highlights */}
+                    <div className="pt-2">
+                      <span className="text-[11px] font-extrabold uppercase tracking-wider text-brand-dark block mb-2">
+                        Key Applications & Features:
+                      </span>
+                      <div className="flex flex-wrap gap-2">
+                        {service.benefits.map((b, bIdx) => (
+                          <span
+                            key={bIdx}
+                            className="bg-brand-light text-brand-dark border border-gray-200 text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1.5"
+                          >
+                            <i className="fas fa-check text-brand-orange text-[10px]" />
+                            {b}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* CTA Buttons */}
+                  <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-gray-100">
+                    <Link
+                      href="/contact"
+                      className="btn-pill btn-pill-orange text-xs sm:text-sm shadow-lg shadow-brand-orange/20"
+                    >
+                      <span>Get Thanjavur Site Quote</span>
+                      <span className="btn-icon-wrapper">
+                        <i className="fas fa-arrow-right text-xs" />
+                      </span>
+                    </Link>
+                    <Link
+                      href={`/services/${service.slug}`}
+                      className="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-gray-600 hover:text-brand-orange transition-colors px-3 py-2"
+                    >
+                      <span>View Technical Specs</span>
+                      <i className="fas fa-arrow-right text-xs" />
+                    </Link>
+                  </div>
+                </div>
+
+                {/* Right Image Column */}
+                <div className="lg:col-span-5 relative flex min-h-[220px] sm:min-h-[280px] lg:min-h-full">
+                  <div className="w-full h-full rounded-2xl md:rounded-3xl overflow-hidden shadow-xl relative group bg-brand-dark border border-gray-200">
+                    <Image
+                      src={service.image}
+                      alt={service.title}
+                      fill
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                    <div className="absolute top-4 right-4 bg-brand-dark/90 backdrop-blur-md border border-white/20 text-white px-3.5 py-1.5 rounded-full text-xs font-bold shadow-lg flex items-center gap-2">
+                      <i className="fas fa-shield-halved text-brand-orange text-xs" />
+                      <span>Certified Quality</span>
+                    </div>
+                    <div className="absolute bottom-4 left-4 right-4 text-xs font-extrabold text-white bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-lg border border-white/10 flex items-center justify-between">
+                      <span>Thanjavur Unit</span>
+                      <span className="text-brand-orange">Turnkey Setup</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 5. WHY FENCING IS IMPORTANT IN THANJAVUR */}
+      <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-10">
+        <div className="text-center space-y-2 max-w-3xl mx-auto">
+          <div className="inline-block bg-brand-orange/10 text-brand-orange text-xs font-extrabold px-4 py-1.5 rounded-full uppercase tracking-wider border border-brand-orange/20">
+            CRITICAL BENEFIT
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-black text-brand-dark">
+            Why Fencing is Important in Thanjavur
+          </h2>
+          <p className="text-gray-600 text-sm max-w-2xl mx-auto font-medium">
+            Thanjavur’s economy is heavily based on agriculture, especially paddy cultivation. With large farmland holdings, irrigation channels, and increasing land value, fencing plays a critical role in protecting property.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {importancePoints.map((pt, idx) => (
+            <div
+              key={idx}
+              className="bg-white p-6 rounded-3xl border border-gray-200 shadow-sm hover:border-brand-orange/40 transition-all space-y-3"
+            >
+              <div className="w-10 h-10 rounded-2xl bg-[#fde8e8] text-brand-orange flex items-center justify-center text-lg">
+                <i className={`fas ${pt.icon}`} />
+              </div>
+              <h3 className="text-base font-extrabold text-brand-dark">{pt.title}</h3>
+              <p className="text-xs sm:text-sm text-gray-600 leading-relaxed font-medium">{pt.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 6. FENCING SOLUTIONS FOR EVERY PROPERTY TYPE */}
+      <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-10">
+        <div className="text-center space-y-2 max-w-3xl mx-auto">
+          <div className="inline-block bg-brand-orange/10 text-brand-orange text-xs font-extrabold px-4 py-1.5 rounded-full uppercase tracking-wider border border-brand-orange/20">
+            TAILORED SOLUTIONS
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-black text-brand-dark">
+            Fencing Solutions for Every Property Type
+          </h2>
+          <p className="text-gray-600 text-sm max-w-2xl mx-auto font-medium">
+            Customized fencing packages designed for agricultural lands, farmhouses, residential layouts, warehouses, and commercial plots across Thanjavur.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {propertyTypes.map((pt, idx) => (
+            <div key={idx} className="bg-white p-6 rounded-3xl border border-gray-200 shadow-sm hover:border-brand-orange/40 transition-all space-y-3">
+              <div className="w-10 h-10 rounded-2xl bg-brand-dark text-white flex items-center justify-center text-lg">
+                <i className={`fas ${pt.icon} text-brand-orange`} />
+              </div>
+              <h3 className="text-base font-extrabold text-brand-dark">{pt.title}</h3>
+              <p className="text-xs sm:text-sm text-gray-600 leading-relaxed font-medium">{pt.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 7. AREAS WE SERVE IN THANJAVUR AND NEARBY REGIONS */}
+      <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8">
+        <div className="text-center space-y-2 max-w-3xl mx-auto">
+          <div className="inline-block bg-brand-orange/10 text-brand-orange text-xs font-extrabold px-4 py-1.5 rounded-full uppercase tracking-wider border border-brand-orange/20">
+            CAUVERY DELTA COVERAGE
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-black text-brand-dark">
+            Areas We Serve in Thanjavur and Nearby Regions
+          </h2>
+          <p className="text-gray-600 text-sm font-medium">
+            JFencing provides complete fencing coverage across the Cauvery delta region and surrounding rural areas:
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          {thanjavurAreas.map((area, idx) => (
+            <div
+              key={idx}
+              className="bg-white p-4 rounded-2xl border border-gray-200 shadow-xs hover:border-brand-orange hover:shadow-md transition-all flex items-center gap-3 group"
+            >
+              <div className="w-8 h-8 rounded-xl bg-[#fde8e8] text-brand-orange flex items-center justify-center text-xs group-hover:bg-brand-orange group-hover:text-white transition-colors shrink-0">
+                <i className="fas fa-location-dot" />
+              </div>
+              <span className="text-xs font-extrabold text-brand-dark group-hover:text-brand-orange transition-colors">
+                {area}
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* RECENT PROJECTS SHOWCASE */}
+      <Projects />
+
+      {/* 8. FREQUENTLY ASKED QUESTIONS */}
+      <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto space-y-10">
+        <div className="text-center space-y-3">
+          <div className="inline-flex items-center gap-2 bg-brand-orange/10 text-brand-orange text-xs font-extrabold px-4 py-1.5 rounded-full uppercase tracking-wider border border-brand-orange/20">
+            <i className="fas fa-circle-question text-brand-orange" />
+            FREQUENTLY ASKED QUESTIONS
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-dark">
+            Frequently Asked Questions – Thanjavur
+          </h2>
+          <p className="text-gray-600 text-sm max-w-xl mx-auto font-medium">
+            Clear answers about fencing selection, costs, materials, and installation process in Thanjavur.
+          </p>
+        </div>
+
+        <div className="space-y-4">
+          {thanjavurFaqs.map((faq, index) => (
+            <div
+              key={index}
+              className="bg-white p-6 rounded-3xl border border-gray-200 shadow-sm space-y-2 hover:border-brand-orange/40 transition-colors"
+            >
+              <h3 className="text-base sm:text-lg font-black text-brand-dark flex items-start gap-3">
+                <span className="w-7 h-7 rounded-xl bg-brand-orange/10 text-brand-orange text-xs font-black flex items-center justify-center shrink-0 mt-0.5">
+                  Q
+                </span>
+                <span>{faq.question}</span>
+              </h3>
+              <p className="text-xs sm:text-sm text-gray-600 leading-relaxed font-medium pl-10">
+                {faq.answer}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 9. CUSTOMER TRUST HIGHLIGHT & FINAL CTA BANNER MATCHING REFERENCE IMAGE DESIGN */}
+      <section className="pb-16 sm:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-10">
+        {/* Customer Trust Highlight Banner */}
+        <div className="bg-gradient-to-r from-brand-dark via-[#1e232a] to-brand-dark text-white p-7 sm:p-10 rounded-3xl border border-white/10 shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-6">
+          <div className="space-y-2 text-center lg:text-left">
+            <div className="inline-flex items-center gap-2 text-amber-400 text-xs font-bold uppercase tracking-wider">
+              <div className="flex items-center gap-1">
+                {[...Array(5)].map((_, i) => (
+                  <i key={i} className="fas fa-star text-xs" />
+                ))}
+              </div>
+              <span>TRUSTED DELTA SERVICE GUARANTEE</span>
+            </div>
+            <h3 className="text-xl sm:text-2xl font-extrabold text-white">
+              Guaranteed Perimeter Security for Your Property in Thanjavur
+            </h3>
+            <p className="text-xs sm:text-sm text-gray-300 max-w-2xl font-medium">
+              From small town boundary plots to sprawling paddy fields & agricultural holdings, our site engineers ensure exact wire alignment, strong RCC post footing, and anti-tamper security.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
+            <Link href="/contact" className="btn-pill btn-pill-orange text-xs sm:text-sm px-6 py-3 shadow-lg">
+              <span>Book Free Survey</span>
+              <span className="btn-icon-wrapper">
+                <i className="fas fa-arrow-right text-xs" />
+              </span>
+            </Link>
+            <a
+              href={`tel:${thanjavurData.contactPhone.replace(/[^0-9+]/g, "")}`}
+              className="btn-pill bg-white text-brand-dark hover:bg-gray-100 text-xs sm:text-sm px-5 py-3 shadow-lg"
+            >
+              <i className="fas fa-phone-volume text-brand-orange mr-2" />
+              <span>Call Specialist</span>
+            </a>
+          </div>
+        </div>
+
+        {/* Main CTA Section with Floating White Direct Consultation Card */}
+        <div className="bg-brand-dark text-white p-8 sm:p-12 lg:p-16 rounded-3xl border border-white/10 shadow-2xl relative overflow-hidden">
+          {/* Ambient Glows */}
+          <div className="absolute top-0 right-0 w-96 h-96 bg-brand-orange/20 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute bottom-0 left-0 w-96 h-96 bg-brand-orange/10 rounded-full blur-3xl pointer-events-none" />
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative z-10">
+            {/* Left Content Column */}
+            <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
+              <div className="inline-flex items-center gap-2 bg-brand-orange/20 text-brand-orange text-xs font-extrabold px-4 py-1.5 rounded-full uppercase tracking-wider border border-brand-orange/30">
+                <span className="w-2 h-2 rounded-full bg-brand-orange animate-ping" />
+                READY TO SECURE YOUR LAND?
+              </div>
+
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight">
+                Contact Trusted Fencing Contractors in <span className="text-brand-orange">Thanjavur</span>
+              </h2>
+
+              <p className="text-gray-300 text-sm sm:text-base leading-relaxed font-medium max-w-xl">
+                Get a complete, non-binding quote tailored to your property. Our Thanjavur fencing specialists are ready to visit your site, provide land measurements, and recommend the best cost-effective fencing design.
+              </p>
+
+              {/* Guarantees List */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-left">
+                <div className="flex items-center gap-2.5 bg-white/5 p-3 rounded-xl border border-white/10">
+                  <i className="fas fa-circle-check text-brand-orange text-sm shrink-0" />
+                  <span className="text-xs font-bold text-gray-200">Free Doorstep Site Inspection</span>
+                </div>
+                <div className="flex items-center gap-2.5 bg-white/5 p-3 rounded-xl border border-white/10">
+                  <i className="fas fa-circle-check text-brand-orange text-sm shrink-0" />
+                  <span className="text-xs font-bold text-gray-200">Itemized Cost Estimate</span>
+                </div>
+                <div className="flex items-center gap-2.5 bg-white/5 p-3 rounded-xl border border-white/10">
+                  <i className="fas fa-circle-check text-brand-orange text-sm shrink-0" />
+                  <span className="text-xs font-bold text-gray-200">Direct Factory Materials</span>
+                </div>
+                <div className="flex items-center gap-2.5 bg-white/5 p-3 rounded-xl border border-white/10">
+                  <i className="fas fa-circle-check text-brand-orange text-sm shrink-0" />
+                  <span className="text-xs font-bold text-gray-200">Fast Turnkey Installation</span>
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+                <a
+                  href={`tel:${thanjavurData.contactPhone.replace(/[^0-9+]/g, "")}`}
+                  className="btn-pill btn-pill-orange text-xs sm:text-sm px-8 py-4 shadow-xl shadow-brand-orange/20"
+                >
+                  <i className="fas fa-phone-volume mr-2 text-sm" />
+                  <span>Call Thanjavur Team: {thanjavurData.contactPhone}</span>
+                </a>
+
+                <Link
+                  href="/contact"
+                  className="btn-pill bg-white text-brand-dark hover:bg-gray-100 text-xs sm:text-sm px-7 py-4 shadow-xl"
+                >
+                  <span>Request Online Quote</span>
+                  <span className="btn-icon-wrapper">
+                    <i className="fas fa-arrow-right text-xs" />
+                  </span>
+                </Link>
+              </div>
+            </div>
+
+            {/* Right Column: Floating White Direct Consultation Card */}
+            <div className="lg:col-span-5 bg-white text-brand-dark p-7 sm:p-8 rounded-3xl border border-gray-200 shadow-2xl space-y-6">
+              <div className="space-y-2 border-b border-gray-100 pb-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-black uppercase text-brand-orange tracking-wider">INSTANT ASSISTANCE</span>
+                  <span className="flex items-center gap-1.5 text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
+                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                    Site Engineers Active
+                  </span>
+                </div>
+                <h3 className="text-xl font-extrabold text-brand-dark">Direct Consultation</h3>
+                <p className="text-xs text-gray-500 font-medium">Speak directly with our Thanjavur fencing supervisor for quick estimates and material advice.</p>
+              </div>
+
+              <div className="space-y-4">
+                <div className="flex items-center gap-4 p-3.5 bg-brand-light rounded-2xl border border-gray-200">
+                  <div className="w-10 h-10 rounded-xl bg-brand-orange text-white flex items-center justify-center text-base shrink-0 shadow-md">
+                    <i className="fas fa-phone" />
+                  </div>
+                  <div>
+                    <span className="text-[10px] uppercase font-bold text-gray-400 block">DIRECT HOTLINE</span>
+                    <a href={`tel:${thanjavurData.contactPhone.replace(/[^0-9+]/g, "")}`} className="text-sm font-black text-brand-dark hover:text-brand-orange transition-colors">
+                      {thanjavurData.contactPhone}
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-4 p-3.5 bg-emerald-50/60 rounded-2xl border border-emerald-200">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-base shrink-0 shadow-md">
+                    <i className="fab fa-whatsapp" />
+                  </div>
+                  <div>
+                    <span className="text-[10px] uppercase font-bold text-emerald-700 block">WHATSAPP INSTANT CHAT</span>
+                    <a
+                      href={`https://wa.me/${thanjavurData.contactPhone.replace(/[^0-9]/g, "")}?text=Hi%20JFencing%20Thanjavur,%20I%20need%20a%20fencing%20quotation`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm font-black text-emerald-800 hover:underline"
+                    >
+                      Chat on WhatsApp
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-4 p-3.5 bg-brand-light rounded-2xl border border-gray-200">
+                  <div className="w-10 h-10 rounded-xl bg-brand-dark text-white flex items-center justify-center text-base shrink-0 shadow-md">
+                    <i className="fas fa-location-dot" />
+                  </div>
+                  <div>
+                    <span className="text-[10px] uppercase font-bold text-gray-400 block">REGIONAL SERVICE AREA</span>
+                    <span className="text-xs font-extrabold text-brand-dark block">Thanjavur & All Delta Regions</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-2 text-center">
+                <span className="text-[11px] text-gray-400 font-medium italic">
+                  * Zero Obligation • Free Land Evaluation • 100% Quality Assurance
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
